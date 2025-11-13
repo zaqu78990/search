@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Freelance 2025 — Neo-brutalism</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =======================
+       Theme variables (dark glass)
+       ======================= */
+    :root{
+      --bg-1: #05060a;            /* page base */
+      --bg-2: #0f1220;            /* gradient second */
+      --card-bg: rgba(18,20,30,0.6);
+      --glass-stroke: rgba(255,255,255,0.04);
+      --accent-v: #8b73ff;        /* violet */
+      --accent-c: #61e0ff;        /* cyan */
+      --muted: #9aa3b2;
+      --text: #e7eef9;
+      --soft-shadow: 0 18px 40px rgba(2,6,23,0.6);
+      --trans: 280ms cubic-bezier(.2,.9,.3,1);
+    }
+
+    * { box-sizing:border-box; }
+    html,body { height:100%; }
+    body{
+      margin:0;
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      background:
+        radial-gradient(800px 600px at 10% 10%, rgba(139,115,255,0.08), transparent 6%),
+        radial-gradient(700px 500px at 90% 80%, rgba(97,224,255,0.05), transparent 6%),
+        linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Layout grid: sidebar / main / right panel */
+    .app {
+      display:grid;
+      grid-template-columns: 72px 1fr 320px;
+      gap:22px;
+      padding:26px;
+      align-items:start;
+      min-height:100vh;
+    }
+
+    /* responsiveness */
+    @media (max-width:1100px){
+      .app { grid-template-columns: 64px 1fr; grid-template-rows: auto 360px; gap:16px; padding:18px; }
+      .right-panel { grid-column: 1 / -1; order:3; }
+    }
+    @media (max-width:720px){
+      .app { grid-template-columns: 1fr; grid-template-rows:auto; padding:12px; }
+      .sidebar { display:flex; gap:10px; overflow:auto; padding:12px; }
+      .right-panel { display:none; }
+    }
+
+    /* Sidebar narrow column (icons) */
+    .sidebar {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:12px;
+      height: calc(100vh - 52px);
+      position:sticky;
+      top:26px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      border:1px solid var(--glass-stroke);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .logo-small {
+      width:52px;height:52px;border-radius:12px;
+      background: linear-gradient(135deg,var(--accent-v),var(--accent-c));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:white;
+      box-shadow: 0 12px 32px rgba(139,115,255,0.12);
+    }
+
+    .side-btn {
+      width:56px;height:56px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.02);
+      display:flex;align-items:center;justify-content:center;color:var(--muted);
+      transition: all var(--trans); font-size:18px;
+    }
+    .side-btn:hover { transform: translateX(6px); color:white; background: linear-gradient(90deg, rgba(139,115,255,0.08), rgba(97,224,255,0.04)); box-shadow: 0 10px 26px rgba(97,224,255,0.04); }
+    .side-btn.active { color:white; background: linear-gradient(90deg, rgba(139,115,255,0.14), rgba(97,224,255,0.06)); transform: translateX(6px); box-shadow: 0 12px 30px rgba(139,115,255,0.12); }
+
+    /* Main big central area */
+    .main {
+      min-height: calc(100vh - 52px);
+      position:relative;
+      padding:4px 0;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    /* HERO card — matches large rounded card in image */
+    .hero {
+      border-radius:18px;
+      padding:22px;
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: var(--soft-shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    @media (max-width:1100px){ .hero { grid-template-columns: 1fr; } }
+
+    /* Left hero text block */
+    .hero .meta-top { display:flex; align-items:center; gap:10px; }
+    .hero .meta-top .tagline { color:var(--muted); font-size:13px; }
+    .hero .title { font-size:40px; font-weight:800; margin:8px 0 6px 0; color:var(--text, #fff); line-height:0.95; }
+    .hero .subtitle { color:var(--muted); font-size:14px; margin-bottom:12px; }
+
+    .chips { display:flex; gap:10px; margin-top:12px; }
+    .chip {
+      padding:10px 14px; border-radius:12px; font-weight:700; font-size:13px;
+      background: linear-gradient(90deg, rgba(139,115,255,0.12), rgba(97,224,255,0.06));
+      border: 1px solid rgba(255,255,255,0.03); color:white;
+      box-shadow: 0 8px 22px rgba(139,115,255,0.06);
+    }
+    .chip.secondary { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:var(--muted); border-color: rgba(255,255,255,0.02); box-shadow:none; }
+
+    /* Mini cards area (left) */
+    .mini-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; margin-top:14px; }
+    @media (max-width:720px){ .mini-grid { grid-template-columns: 1fr; } }
+
+    .mini-card {
+      border-radius:12px; padding:12px; display:flex; gap:12px; align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03); box-shadow: 0 12px 30px rgba(2,6,23,0.55);
+      transition: transform var(--trans), box-shadow var(--trans);
+      cursor: default;
+    }
+    .mini-card:hover { transform: translateY(-10px); box-shadow: 0 28px 60px rgba(2,6,23,0.7); }
+
+    .meta-img { width:72px; height:72px; border-radius:12px; overflow:hidden; flex-shrink:0; border:1px solid rgba(255,255,255,0.02); }
+    .meta-img img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Chart card */
+    .chart {
+      margin-top:14px;
+      border-radius:12px; padding:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 12px 30px rgba(2,6,23,0.6);
+    }
+
+    .bars { display:flex; gap:12px; align-items:flex-end; height:120px; padding:8px; }
+    .bar {
+      flex:1; border-radius:10px 10px 6px 6px;
+      background: linear-gradient(180deg, rgba(97,224,255,0.22), rgba(139,115,255,0.14));
+      transition: height 700ms var(--trans);
+      box-shadow: 0 6px 18px rgba(2,6,23,0.45) inset;
+    }
+
+    /* Right visual stack (to mirror reference) */
+    .right-stack { display:flex; flex-direction:column; gap:12px; }
+    .round {
+      border-radius:12px; padding:10px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03); box-shadow: 0 14px 36px rgba(2,6,23,0.6);
+      display:flex; align-items:center; justify-content:center; min-height:88px;
+    }
+
+    .floating-3d {
+      width:240px; height:240px; border-radius:18px; overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+      background: radial-gradient(circle at 30% 30%, rgba(139,115,255,0.18), transparent 8%), linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      animation: floaty 6s ease-in-out infinite;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 22px 56px rgba(139,115,255,0.08);
+    }
+    @keyframes floaty { 0%{ transform: translateY(0) rotate(0);} 50%{ transform: translateY(-10px) rotate(4deg);} 100%{ transform: translateY(0) rotate(0);} }
+
+    .plus-btn {
+      width:44px;height:44px;border-radius:12px;background:linear-gradient(90deg,var(--accent-v),var(--accent-c));border:none;color:white;
+      display:flex;align-items:center;justify-content:center;position:absolute;right:18px;bottom:18px; box-shadow:0 12px 30px rgba(139,115,255,0.16); transition: transform var(--trans);
+    }
+    .plus-btn:hover { transform: translateY(-6px) scale(1.03); }
+
+    /* Sub-grid of recommendation cards below */
+    .reco-grid { display:grid; grid-template-columns: repeat(4,1fr); gap:14px; margin-top:12px; }
+    @media (max-width:1100px){ .reco-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width:900px){ .reco-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width:540px){ .reco-grid { grid-template-columns: 1fr; } }
+
+    .reco-card {
+      border-radius:12px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03); box-shadow: 0 12px 30px rgba(2,6,23,0.6);
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+    .reco-card:hover { transform: translateY(-10px); box-shadow: 0 32px 70px rgba(2,6,23,0.7); }
+
+    .play-badge { width:36px;height:36px;border-radius:10px;background:linear-gradient(90deg,var(--accent-v),var(--accent-c));display:flex;align-items:center;justify-content:center;color:white; }
+
+    /* Right panel (Following) */
+    .right-panel {
+      border-radius:14px;padding:18px;height: calc(100vh - 52px);position:sticky;top:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03); box-shadow: var(--soft-shadow);
+      display:flex; flex-direction:column; gap:12px;
+    }
+
+    .follow-item {
+      display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;transition: background var(--trans), transform var(--trans);
+    }
+    .follow-item:hover { background: linear-gradient(90deg, rgba(139,115,255,0.04), rgba(97,224,255,0.02)); transform: translateX(6px); }
+    .follow-item img { width:44px;height:44px;border-radius:10px;object-fit:cover; }
+
+    .follow-btn {
+      margin-left:auto; min-width:86px; border-radius:999px; padding:6px 12px; font-weight:700; background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--text);
+      transition: background var(--trans), transform var(--trans), box-shadow var(--trans);
+    }
+    .follow-btn.active { background: linear-gradient(90deg,var(--accent-v),var(--accent-c)); color:white; box-shadow: 0 12px 30px rgba(139,115,255,0.12); transform: translateY(-4px); }
+
+    /* entrance animations */
+    .fade { opacity:0; transform:translateY(16px) scale(0.996); transition: opacity 520ms var(--trans), transform 520ms var(--trans); }
+    .fade.show { opacity:1; transform:none; }
+
+    /* tiny helpers and text sizes */
+    .muted { color:var(--muted); font-size:13px; }
+    h1, h2, h3 { margin:0; }
+
+    /* accessibility focus */
+    button:focus, a:focus, input:focus { outline: 3px solid rgba(139,115,255,0.12); outline-offset:3px; border-radius:8px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- APP GRID -->
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary">
+      <div class="logo-small" title="Freelance 2025">F</div>
+
+      <button class="side-btn active" title="Home" aria-pressed="true"><i class="bi bi-house-fill"></i></button>
+      <button class="side-btn" title="Explore"><i class="bi bi-compass"></i></button>
+      <button class="side-btn" title="Collections"><i class="bi bi-grid-3x3-gap"></i></button>
+      <button class="side-btn" title="Settings"><i class="bi bi-gear"></i></button>
+
+      <div style="flex:1"></div>
+
+      <button class="side-btn" title="Share"><i class="bi bi-share"></i></button>
+      <button class="side-btn" title="Notifications"><i class="bi bi-bell"></i></button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" role="main">
+
+      <!-- HERO big card (exactly like reference composition) -->
+      <section class="hero fade" id="hero">
+        <!-- LEFT: titles, chips, mini-cards, chart -->
+        <div>
+          <div class="meta-top">
+            <div class="tagline">Menc: 2025</div>
+            <div style="margin-left:auto; display:flex; gap:10px;">
+              <div style="background: rgba(255,255,255,0.02); padding:6px 8px; border-radius:10px; border:1px solid rgba(255,255,255,0.02);">A</div>
+              <div style="background: rgba(255,255,255,0.02); padding:6px 8px; border-radius:10px; border:1px solid rgba(255,255,255,0.02);"><i class="bi bi-gear-fill"></i></div>
+            </div>
+          </div>
+
+          <h1 class="title">Freelance 2025<br><small style="font-size:20px; color:var(--muted); font-weight:600;">Neo-brutalism</small></h1>
+          <div class="subtitle" style="margin-top:8px;">Dark 2025 — curated for freelancers, startups, educators and clients</div>
+
+          <div class="chips" role="list" aria-hidden="true">
+            <div class="chip">Glassmarphism</div>
+            <div class="chip secondary">Cyber Pink</div>
+          </div>
+
+          <!-- mini cards row -->
+          <div class="mini-grid" style="margin-top:14px;">
+            <div class="mini-card fade" style="transition-delay:80ms;">
+              <div class="meta-img"><img src="https://picsum.photos/seed/e1/400/400" alt=""></div>
+              <div>
+                <div style="font-weight:700;">Electric blue</div>
+                <div class="muted" style="font-size:13px;">Smart contracts with automatic payouts</div>
+                <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+                  <div style="width:10px;height:10px;border-radius:999px;background:var(--accent-v)"></div>
+                  <div class="muted" style="font-size:12px;">1</div>
+                  <div style="margin-left:auto" class="muted" style="font-size:12px;">25–40</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-card fade" style="transition-delay:160ms;">
+              <div style="width:72px;height:72px;border-radius:12px;overflow:hidden"><img src="https://picsum.photos/seed/e2/400/400" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+              <div>
+                <div style="font-weight:700;">Quanttuw Puple</div>
+                <div class="muted" style="font-size:13px;">Space Grotesk</div>
+              </div>
+            </div>
+
+            <div class="mini-card fade" style="transition-delay:240ms;">
+              <div style="width:72px;height:72px;border-radius:12px;overflow:hidden"><img src="https://picsum.photos/seed/e3/400/400" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+              <div>
+                <div style="font-weight:700;">AI-powered scam detection</div>
+                <div class="muted" style="font-size:13px;">Skills verified through practical tests</div>
+              </div>
+            </div>
+
+            <div class="mini-card fade" style="transition-delay:320ms;">
+              <div style="width:72px;height:72px;border-radius:12px;overflow:hidden; display:flex;align-items:center;justify-content:center; background:linear-gradient(135deg,var(--accent-v),var(--accent-c)); color:white; font-weight:800;">G</div>
+              <div>
+                <div style="font-weight:700;">Glassmarphism</div>
+                <div class="muted" style="font-size:13px;">System Settings</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- chart -->
+          <div class="chart fade" style="margin-top:14px; transition-delay:400ms;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-weight:700; font-size:16px;">Glassmarphism</div>
+                <div class="muted" style="font-size:13px;">System Settings</div>
+              </div>
+              <div>
+                <button class="btn btn-sm" style="background:transparent; border:1px solid rgba(255,255,255,0.03); color:var(--muted)">Naps</button>
+              </div>
+            </div>
+
+            <div class="bars" id="chartBars" style="margin-top:12px;">
+              <!-- bars added by JS -->
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:8px; color:var(--muted); font-size:13px;">
+              <div style="flex:1">M</div><div style="flex:1">J</div><div style="flex:1">4</div><div style="flex:1">S</div><div style="flex:1">1</div><div style="flex:1">9</div><div style="flex:1">10</div><div style="flex:1">20</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT stack -->
+        <aside class="right-stack" aria-hidden="true">
+          <div class="round fade" style="transition-delay:120ms;">
+            <div class="floating-3d"><img src="https://picsum.photos/seed/3d/600/600" alt="" style="width:220px;height:220px;object-fit:cover;border-radius:18px;"></div>
+          </div>
+
+          <div class="round fade" style="transition-delay:200ms;">
+            <div style="text-align:center;">
+              <div style="font-weight:700;">Quanntuw</div>
+              <div class="muted" style="font-size:13px;">Space Grotesk</div>
+            </div>
+          </div>
+
+          <div class="round fade" style="height:320px; padding:12px; transition-delay:280ms;">
+            <div style="display:flex;flex-direction:column;gap:10px;height:100%;">
+              <div style="flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted);">Linear</div>
+              <div style="flex:2; display:flex; align-items:center; justify-content:center;">
+                <img src="https://picsum.photos/seed/brand/300/300" alt="" style="width:100%;height:100%;object-fit:contain; filter:brightness(1.1) saturate(1.1)">
+              </div>
+              <div style="display:flex; gap:8px;">
+                <div class="mini-card" style="flex:1;padding:8px;margin:0;">
+                  <div style="font-weight:700; font-size:13px;">Startups</div>
+                  <div class="muted" style="font-size:12px;">Tech-savvy freelancers</div>
+                </div>
+                <div class="mini-card" style="flex:1;padding:8px;margin:0;">
+                  <div style="font-weight:700; font-size:13px;">Mental Health</div>
+                  <div class="muted" style="font-size:12px;">SMEs & contractors</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- plus button -->
+        <button class="plus-btn" title="Create new"><i class="bi bi-plus-lg"></i></button>
+
+      </section>
+
+      <!-- Recommendations grid (cards with avatars) -->
+      <section style="margin-top:6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="font-weight:800;font-size:18px;">Recommendations</div>
+          <div class="muted">For freelancers, clients, courses, startups</div>
+        </div>
+
+        <div class="reco-grid fade" id="recoGrid" style="transition-delay:460ms;">
+          <!-- small recommendation cards: visually match reference -->
+          <!-- Repeat pattern; images are placeholders -->
+          <div class="reco-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="https://randomuser.me/api/portraits/women/65.jpg" style="width:56px;height:56px;border-radius:12px;object-fit:cover">
+              <div style="flex:1;">
+                <div style="font-weight:700;">Web Development</div>
+                <div class="muted" style="font-size:13px;">Mutual Connections</div>
+              </div>
+              <div class="play-badge"><i class="bi bi-play-fill"></i></div>
+            </div>
+          </div>
+
+          <div class="reco-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="https://cdn.shopify.com/s/files/1/0899/2676/2789/files/Messy_Layered_Comb_Over_with_Tapered_Sides.jpg?v=1750887773" style="width:56px;height:56px;border-radius:12px;object-fit:cover">
+              <div style="flex:1;">
+                <div style="font-weight:700;">Graphic Design</div>
+                <div class="muted" style="font-size:13px;">Mutual Connections</div>
+              </div>
+              <div class="play-badge"><i class="bi bi-play-fill"></i></div>
+            </div>
+          </div>
+
+          <div class="reco-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" style="width:56px;height:56px;border-radius:12px;object-fit:cover">
+              <div style="flex:1;">
+                <div style="font-weight:700;">Content Writing</div>
+                <div class="muted" style="font-size:13px;">Mutual Connections</div>
+              </div>
+              <div class="play-badge"><i class="bi bi-play-fill"></i></div>
+            </div>
+          </div>
+
+          <div class="reco-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="https://randomuser.me/api/portraits/men/34.jpg" style="width:56px;height:56px;border-radius:12px;object-fit:cover">
+              <div style="flex:1;">
+                <div style="font-weight:700;">Digital Marketing</div>
+                <div class="muted" style="font-size:13px;">Mutual Connections</div>
+              </div>
+              <div class="play-badge"><i class="bi bi-play-fill"></i></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel" aria-label="Following">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-weight:800;">Following</div>
+        <button class="btn btn-sm" style="background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted)">Follow</button>
+      </div>
+
+      <div style="overflow:auto; max-height:55vh;" id="followList">
+        <div class="follow-item">
+          <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+          <div style="display:flex;flex-direction:column;">
+            <div style="font-weight:700;">John Doe</div>
+            <div class="muted" style="font-size:13px;">Designer</div>
+          </div>
+          <button class="follow-btn">Follow</button>
+        </div>
+
+        <div class="follow-item">
+          <img src="https://media.istockphoto.com/id/1475569476/photo/natural-beauty.jpg?s=612x612&w=0&k=20&c=cZWZZRYLSGpr-276sLcgE12qqdNrkTw6yxozdfaCGE0=" alt="">
+          <div style="display:flex;flex-direction:column;">
+            <div style="font-weight:700;">Jane Smith</div>
+            <div class="muted" style="font-size:13px;">Marketer</div>
+          </div>
+          <button class="follow-btn active">Following</button>
+        </div>
+
+        <div class="follow-item">
+          <img src="https://media.istockphoto.com/id/1048706896/photo/young-man-with-eyeglasses.jpg?s=612x612&w=0&k=20&c=6gaFhb0Ruv3qky4ZdLkc15bFmJTAm26ZzG3CVdGZU48=" alt="">
+          <div style="display:flex;flex-direction:column;">
+            <div style="font-weight:700;">Alex Johnson</div>
+            <div class="muted" style="font-size:13px;">Dev</div>
+          </div>
+          <button class="follow-btn">Follow</button>
+        </div>
+      </div>
+
+      <div style="margin-top:auto;color:var(--muted);font-size:13px;">Suggestions for freelancers • startups • courses</div>
+    </aside>
+
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ====== Interactions & animations ======
+
+    // 1) reveal animations
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.fade').forEach((el, i) => {
+        setTimeout(()=> el.classList.add('show'), i * 80 + 80);
+      });
+    });
+
+    // 2) sidebar active toggle
+    document.querySelectorAll('.side-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // 3) follow button toggle on right panel
+    document.querySelectorAll('.follow-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        btn.textContent = btn.classList.contains('active') ? 'Following' : 'Follow';
+      });
+      // accessibility
+      btn.addEventListener('keydown', (e) => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); btn.click(); }});
+    });
+
+    // 4) populate bars of chart (visually similar to reference)
+    const barsRoot = document.getElementById('chartBars');
+    const sampleData = [26, 36, 25, 40, 22, 28, 34, 44]; // example values
+    const max = Math.max(...sampleData);
+    sampleData.forEach((v,i) => {
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.height = (v / max * 100) + '%';
+      bar.style.transitionDelay = (i*80) + 'ms';
+      barsRoot.appendChild(bar);
+    });
+
+    // 5) plus button micro animation (pulse on hover)
+    document.querySelector('.plus-btn')?.addEventListener('mouseenter', (e)=> {
+      e.currentTarget.animate([{ transform:'translateY(0) scale(1)' }, { transform:'translateY(-6px) scale(1.04)' }], { duration: 240, fill:'forwards' });
+    });
+    document.querySelector('.plus-btn')?.addEventListener('mouseleave', (e)=> {
+      e.currentTarget.animate([{ transform:'translateY(-6px) scale(1.04)' }, { transform:'translateY(0) scale(1)' }], { duration: 220, fill:'forwards' });
+    });
+
+    // 6) reco-card play icon click (demo)
+    document.querySelectorAll('.play-badge').forEach(pb => pb.addEventListener('click', ()=> {
+      // small visual feedback
+      pb.animate([{ transform:'scale(1)'},{ transform:'scale(1.06)' },{ transform:'scale(1)'}], { duration:300 });
+    }));
+
+    // 7) hover tilt for floating 3D placeholder
+    const floating = document.querySelector('.floating-3d');
+    if (floating) {
+      floating.addEventListener('pointermove', (e) => {
+        const r = floating.getBoundingClientRect();
+        const px = (e.clientX - r.left)/r.width - 0.5;
+        const py = (e.clientY - r.top)/r.height - 0.5;
+        floating.style.transform = `translateY(-8px) rotateX(${py*6}deg) rotateY(${px*12}deg)`;
+      });
+      floating.addEventListener('pointerleave', () => floating.style.transform = '');
+    }
+
+    // 8) make sidebar scrollable on small screens — add touch momentum (no extra code required)
+
+    // 9) keyboard accessibility for side buttons
+    document.querySelectorAll('.side-btn').forEach(b => {
+      b.tabIndex = 0;
+      b.addEventListener('keydown', (e) => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); b.click(); }});
+    });
+
+    // 10) small parallax background movement
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 6;
+      const y = (e.clientY / window.innerHeight - 0.5) * 6;
+      document.body.style.backgroundPosition = `${50 + x}% ${50 + y}%`;
+    });
+
+    // 11) make mini-cards and reco-cards animate into view when scrolled (IntersectionObserver)
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(ent => {
+        if (ent.isIntersecting) {
+          ent.target.classList.add('show');
+          obs.unobserve(ent.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.mini-card, .reco-card, .round, .chart, .mini-grid .mini-card').forEach(el => obs.observe(el));
+
+  </script>
+</body>
+</html>
